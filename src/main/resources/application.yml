@@ -1,0 +1,49 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: qarzdorlik-crm-bot
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/qarzdorlik_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    locations: ${APP_FLYWAY_LOCATIONS:classpath:db/migration}
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    uz.qarzdorlik.crm: INFO
+
+app:
+  telegram:
+    token: ${APP_TELEGRAM_TOKEN:}
+    bot-username: ${APP_TELEGRAM_BOT_USERNAME:qarzdorlik_crm_bot}
+    poll-timeout-seconds: 25
+    page-size: 5
+  bootstrap-admin-phones: ${APP_BOOTSTRAP_ADMIN_PHONES:}
+  reminder-days-before: ${APP_REMINDER_DAYS_BEFORE:3}
+  storage:
+    upload-dir: ${APP_STORAGE_UPLOAD_DIR:./storage}
+  web:
+    base-url: ${APP_WEB_BASE_URL:}
+    access-key: ${APP_WEB_ACCESS_KEY:}

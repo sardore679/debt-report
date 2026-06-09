@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  task:
+    scheduling:
+      enabled: false
+logging:
+  level:
+    root: warn
+
+app:
+  telegram:
+    token: test-token
+    bot-username: test-bot
+    poll-timeout-seconds: 1
+    page-size: 5
+  bootstrap-admin-phones: 998901234567
+  reminder-days-before: 3
+  storage:
+    upload-dir: ./storage-test
